@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Babhekile Consulting | structured transformation</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- modern clean font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Inter", system-ui, -apple-system, sans-serif;
+            background: #f4f7fb;
+            color: #141b2b;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* modern muted palette with bold accent – same as reference */
+        :root {
+            --bg-light: #f9fcff;
+            --bg-soft: #eef2f8;
+            --surface: #ffffff;
+            --text-primary: #13202e;
+            --text-secondary: #2e3f55;
+            --accent-gradient: linear-gradient(135deg, #FF6B4A 0%, #F9A826 100%);
+            --accent-solid: #ff784f;
+            --accent-dark: #e54e2b;
+            --glass-bg: rgba(255, 255, 255, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.5);
+            --card-shadow: 0 20px 35px -10px rgba(0, 20, 30, 0.1), 0 0 0 1px rgba(0,0,0,0.02);
+            --hover-shadow: 0 30px 45px -12px rgba(255, 107, 74, 0.25);
+            --navy-soft: #1d2b3f;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* modern glass navigation */
+        .navbar {
+            position: sticky;
+            top: 1rem;
+            z-index: 100;
+            margin: 1rem 2rem 0;
+            border-radius: 3rem;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.02);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.7rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(145deg, #1e2c3a, #FF6B4A);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.8rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: var(--text-primary);
+            transition: 0.2s;
+            font-size: 1.05rem;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background: var(--accent-gradient);
+            transition: width 0.2s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links .btn-outline {
+            background: transparent;
+            border: 2px solid #ff784f;
+            border-radius: 2rem;
+            padding: 0.5rem 1.6rem;
+            font-weight: 600;
+            color: #ff784f;
+            transition: all 0.2s;
+        }
+        .nav-links .btn-outline:hover {
+            background: var(--accent-gradient);
+            border-color: transparent;
+            color: white;
+        }
+        .nav-links .btn-outline::after {
+            display: none;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.8rem;
+            color: var(--text-primary);
+            cursor: pointer;
+        }
+
+        /* mobile nav */
+        .mobile-nav-active {
+            display: flex !important;
+            flex-direction: column;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            position: absolute;
+            top: 70px;
+            left: 2rem;
+            right: 2rem;
+            padding: 2rem;
+            border-radius: 2rem;
+            border: 1px solid white;
+            box-shadow: 0 30px 50px rgba(0,0,0,0.1);
+            gap: 1.5rem;
+        }
+
+        /* hero */
+        .hero {
+            padding: 3rem 0 5rem;
+            background: radial-gradient(circle at 80% 30%, rgba(255,107,74,0.06) 0%, transparent 40%);
+        }
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        .hero h2 {
+            font-size: 4rem;
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--text-primary);
+        }
+        .hero h2 span {
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-sub {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin: 1.8rem 0 2.2rem;
+            max-width: 85%;
+        }
+        .cta-buttons {
+            display: flex;
+            gap: 1.2rem;
+        }
+        .btn-primary {
+            background: var(--accent-gradient);
+            color: white;
+            font-weight: 600;
+            padding: 0.9rem 2.4rem;
+            border-radius: 3rem;
+            text-decoration: none;
+            transition: all 0.3s;
+            box-shadow: 0 12px 20px -10px #ff6b4a;
+            border: none;
+            font-size: 1.1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-size: 150% auto;
+        }
+        .btn-primary:hover {
+            background-position: right center;
+            transform: scale(1.02);
+            box-shadow: 0 22px 28px -12px #f9a826;
+        }
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--text-primary);
+            color: var(--text-primary);
+            font-weight: 600;
+            padding: 0.9rem 2.4rem;
+            border-radius: 3rem;
+            text-decoration: none;
+            transition: 0.2s;
+            font-size: 1.1rem;
+        }
+        .btn-secondary:hover {
+            background: var(--text-primary);
+            color: white;
+            border-color: var(--text-primary);
+        }
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+        .stat-item h3 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-image {
+            position: relative;
+        }
+        .hero-image img {
+            width: 100%;
+            border-radius: 2rem 2rem 2rem 2rem;
+            box-shadow: 0 30px 40px -20px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.6);
+            transition: transform 0.4s;
+        }
+        .hero-image img:hover {
+            transform: rotate(1deg) scale(1.02);
+        }
+        .floating-badge {
+            position: absolute;
+            bottom: 20px;
+            left: -20px;
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 3rem;
+            font-weight: 600;
+            box-shadow: 0 15px 25px -10px rgba(0,0,0,0.15);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255,107,74,0.3);
+        }
+
+        /* section headings */
+        .section-title {
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+        .section-sub {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin-bottom: 4rem;
+        }
+
+        /* cards grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+        .service-card {
+            background: var(--surface);
+            padding: 2.8rem 2rem;
+            border-radius: 2.5rem;
+            box-shadow: var(--card-shadow);
+            transition: all 0.25s;
+            border: 1px solid rgba(255,255,255,0.8);
+            backdrop-filter: blur(4px);
+        }
+        .service-card:hover {
+            transform: translateY(-12px);
+            box-shadow: var(--hover-shadow);
+        }
+        .service-icon {
+            background: #fef1ec;
+            width: 4rem;
+            height: 4rem;
+            border-radius: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+        .service-icon i {
+            font-size: 2rem;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .service-card h3 {
+            font-size: 2rem;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* flagship / coaching style section – using navy-soft */
+        .flagship-preview {
+            margin: 6rem 0;
+            background: var(--navy-soft);
+            border-radius: 4rem 0 4rem 0;
+            padding: 4rem 0;
+            color: white;
+        }
+        .flagship-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        .flagship-content h2 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        .flagship-features {
+            list-style: none;
+            margin: 2.5rem 0;
+        }
+        .flagship-features li {
+            margin: 1.2rem 0;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1.2rem;
+            font-weight: 300;
+        }
+        .flagship-features i {
+            color: #f9a826;
+            font-size: 1.5rem;
+        }
+        .flagship-image {
+            position: relative;
+        }
+        .flagship-image img {
+            width: 100%;
+            border-radius: 3rem;
+            box-shadow: 0 30px 40px -15px black;
+        }
+
+        /* why babhekile – four columns adapted to card style */
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .why-card {
+            background: var(--surface);
+            padding: 2rem 1.8rem;
+            border-radius: 2.5rem;
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(255,255,255,0.8);
+            backdrop-filter: blur(4px);
+        }
+        .why-card i {
+            font-size: 2.5rem;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1.5rem;
+        }
+        .why-card h4 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            color: var(--text-primary);
+        }
+        .why-card p {
+            color: var(--text-secondary);
+        }
+
+        /* founder section – using testimonial card style but larger */
+        .founder-card {
+            background: var(--surface);
+            border-radius: 2.5rem;
+            padding: 2.5rem;
+            box-shadow: var(--card-shadow);
+            border: 1px solid white;
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 2rem;
+            align-items: center;
+            margin: 3rem 0;
+        }
+        .founder-image img {
+            width: 100%;
+            border-radius: 2rem;
+            border: 3px solid #ffb08e;
+        }
+        .founder-info h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        .founder-info p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        /* timeline – minimalist with accent */
+        .timeline-modern {
+            display: flex;
+            justify-content: space-between;
+            gap: 1.5rem;
+            margin: 3rem 0;
+            flex-wrap: wrap;
+        }
+        .timeline-node {
+            flex: 1 1 180px;
+            background: var(--surface);
+            border-radius: 2rem;
+            padding: 1.8rem 1.5rem;
+            box-shadow: var(--card-shadow);
+            border-left: 5px solid #f9a826;
+        }
+        .timeline-year {
+            font-size: 2rem;
+            font-weight: 700;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.3rem;
+        }
+
+        /* footer same as reference */
+        footer {
+            background: #101826;
+            color: #a3b3cc;
+            padding: 4rem 2rem 2rem;
+            border-radius: 3rem 3rem 0 0;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 2rem;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        .footer-brand h2 {
+            color: white;
+            font-size: 2.2rem;
+        }
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        .social-links a {
+            color: #f9a826;
+            font-size: 1.6rem;
+        }
+        .footer-links h4 {
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+        .footer-links ul {
+            list-style: none;
+        }
+        .footer-links li {
+            margin: 0.7rem 0;
+        }
+        .footer-links a {
+            color: #a3b3cc;
+            text-decoration: none;
+        }
+        .newsletter input {
+            padding: 0.9rem 1.2rem;
+            border-radius: 4rem;
+            border: none;
+            width: 100%;
+            margin-bottom: 0.8rem;
+        }
+        .newsletter button {
+            background: #f9a826;
+            border: none;
+            color: #101826;
+            font-weight: 600;
+            padding: 0.9rem 1.8rem;
+            border-radius: 4rem;
+            width: 100%;
+            cursor: pointer;
+        }
+        .copyright {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid #263445;
+        }
+
+        /* responsiveness */
+        @media (max-width: 1000px) {
+            .services-grid, .why-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .founder-card { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 800px) {
+            .hero-grid, .flagship-grid { grid-template-columns: 1fr; }
+            .services-grid, .why-grid, .timeline-modern { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            .menu-toggle { display: block; }
+            .hero h2 { font-size: 3rem; }
+            .section-title { font-size: 2.5rem; }
+            .navbar { margin: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- glass navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1>Babhekile<span style="color:#FF6B4A; -webkit-text-fill-color:initial;">.</span></h1>
+            </div>
+            <div class="menu-toggle" id="mobileMenuBtn"><i class="fas fa-bars"></i></div>
+            <div class="nav-links" id="navLinks">
+                <a href="#home">Home</a>
+                <a href="#services">Services</a>
+                <a href="#bridge">Bridge</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+                <a href="#" class="btn-outline">Book a call</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- hero modern with consulting messaging -->
+    <section id="home" class="hero">
+        <div class="container hero-grid">
+            <div>
+                <h2>structured <span>transformation</span> sustainable impact</h2>
+                <p class="hero-sub">Babhekile Consulting Solutions supports organisations navigating change, workforce transition, and governance requirements through structured implementation frameworks.</p>
+                <div class="cta-buttons">
+                    <a href="#" class="btn-primary">Book a Consultation <i class="fas fa-arrow-right"></i></a>
+                    <a href="#services" class="btn-secondary">Explore Services</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item"><h3>24+</h3><p>years evolution</p></div>
+                    <div class="stat-item"><h3>100+</h3><p>organisations</p></div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1374&q=80" alt="structured planning">
+                <div class="floating-badge"><i class="fas fa-briefcase" style="color:#FF6B4A;"></i>  since 2002</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- about snapshot (legacy) -->
+    <div class="container" style="margin: 4rem auto;">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;">
+            <div>
+                <h2 class="section-title">A Legacy of Structured Impact</h2>
+                <p style="font-size:1.2rem; color:var(--text-secondary);">Babhekile Consulting Solutions builds on a 24-year journey evolving from skills development initiatives into a structured transformation advisory firm.</p>
+                <p style="margin-top:1.5rem;">We support organisations implementing change, designing workforce transition programmes, and strengthening governance systems. Our approach bridges strategy and execution by aligning people, systems, and processes.</p>
+                <a href="#" class="btn-secondary" style="margin-top:2rem; display:inline-block;">Learn About Our Journey →</a>
+            </div>
+            <div>
+                <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" style="width:100%; border-radius:2rem;" alt="team collaboration">
+            </div>
+        </div>
+    </div>
+
+    <!-- core services (3 cards) -->
+    <section id="services" class="container">
+        <h2 class="section-title">Our Core Services</h2>
+        <p class="section-sub">Babhekile provides advisory and programme implementation across three key areas.</p>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-sitemap"></i></div>
+                <h3>Organisational Change & Implementation</h3>
+                <p>We stabilise organisations during transition by ensuring stakeholder alignment and adoption during transformation initiatives.</p>
+                <a href="#" style="color:#FF6B4A; font-weight:600;">Learn More →</a>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-people-arrows"></i></div>
+                <h3>Workforce Transition & Training Solutions</h3>
+                <p>Structured workforce development programmes that prepare individuals and organisations for sustainable growth.</p>
+                <div style="margin:1rem 0 0.5rem; font-size:0.9rem; background:#fef1ec; display:inline-block; padding:0.2rem 1rem; border-radius:40px; font-weight:600;">Flagship: Bridge Training</div>
+                <a href="#" style="color:#FF6B4A; font-weight:600; display:block; margin-top:1rem;">Learn More →</a>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-scale-balanced"></i></div>
+                <h3>Governance & Compliance Advisory</h3>
+                <p>We assist organisations in strengthening governance frameworks, programme accountability, and compliance readiness.</p>
+                <a href="#" style="color:#FF6B4A; font-weight:600;">Learn More →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- flagship: Bridge Training (using coaching preview style) -->
+    <section id="bridge" class="flagship-preview">
+        <div class="container flagship-grid">
+            <div class="flagship-content">
+                <span style="background:#f9a826; color:#141b2b; padding:0.3rem 1.2rem; border-radius:40px; font-weight:600; letter-spacing:0.5px; display:inline-block; margin-bottom:1rem;">FLAGSHIP PROGRAMME</span>
+                <h2>Bridge Training Programme</h2>
+                <ul class="flagship-features">
+                    <li><i class="fa-regular fa-circle-check"></i> workplace readiness & digital capability</li>
+                    <li><i class="fa-regular fa-circle-check"></i> communication & professional awareness</li>
+                    <li><i class="fa-regular fa-circle-check"></i> funded training initiatives for partners</li>
+                </ul>
+                <a href="#" class="btn-primary" style="background: #F9A826; box-shadow: none; color: #141b2b;">Partner With Us →</a>
+                <a href="#" style="color:white; margin-left:2rem;">Learn about programme →</a>
+            </div>
+            <div class="flagship-image">
+                <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="training session">
+            </div>
+        </div>
+    </section>
+
+    <!-- why babhekile (4 columns) -->
+    <div class="container">
+        <h2 class="section-title">Why Organisations Work With Us</h2>
+        <div class="why-grid">
+            <div class="why-card"><i class="fa-regular fa-clock"></i><h4>Experience</h4><p>Built on over two decades of progressive development from skills training to institutional consulting.</p></div>
+            <div class="why-card"><i class="fa-regular fa-diagram-lean-canvas"></i><h4>Structured Implementation</h4><p>Our frameworks ensure transformation initiatives are aligned, governed, and adopted.</p></div>
+            <div class="why-card"><i class="fa-regular fa-users"></i><h4>Workforce Development</h4><p>We design programmes that prepare individuals for real workplace environments.</p></div>
+            <div class="why-card"><i class="fa-regular fa-scale-balanced"></i><h4>Governance Expertise</h4><p>Advisory services supporting accountable and compliant systems.</p></div>
+        </div>
+    </div>
+
+    <!-- founder section (using card style) -->
+    <div class="container" id="about">
+        <div class="founder-card">
+            <div class="founder-image">
+                <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1374&q=80" alt="Lindiwe Twala">
+            </div>
+            <div class="founder-info">
+                <h2 class="section-title" style="margin-bottom:0.5rem;">Founder & Lead Consultant</h2>
+                <p><strong>Lindiwe Twala</strong> is a transformation strategist with over two decades of experience across skills development, workforce transition programmes, and organisational advisory.</p>
+                <p>Her work focuses on designing structured implementation frameworks that support sustainable organisational growth and workforce readiness.</p>
+                <a href="#" class="btn-secondary">View Founder Profile →</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- timeline -->
+    <div class="container">
+        <h2 class="section-title">Our Journey</h2>
+        <div class="timeline-modern">
+            <div class="timeline-node"><div class="timeline-year">2002</div><div>Sakha Skills Training Centre</div></div>
+            <div class="timeline-node"><div class="timeline-year">2011</div><div>Sakha Skills Development</div></div>
+            <div class="timeline-node"><div class="timeline-year">2018</div><div>Sakha Consulting</div></div>
+            <div class="timeline-node"><div class="timeline-year">2026</div><div>Babhekile Consulting Solutions</div></div>
+        </div>
+        <p style="text-align:center; color:var(--text-secondary); margin-bottom:4rem;">A 24-year journey evolving from skills empowerment to transformation architecture.</p>
+    </div>
+
+    <!-- cta modern -->
+    <div class="container" id="contact">
+        <div class="cta-block" style="background: var(--accent-gradient); border-radius: 4rem; padding: 5rem 4rem; text-align: center; color: white; margin: 5rem 0;">
+            <h2 style="font-size:3.5rem; font-weight:700;">Let’s Build Structured Transformation Together</h2>
+            <p style="font-size:1.3rem; max-width:700px; margin:1rem auto;">Whether you are implementing change, launching workforce programmes, or strengthening governance frameworks, Babhekile Consulting Solutions can support your organisation.</p>
+            <a href="#" class="btn-primary" style="background:white; color:var(--text-primary); box-shadow:0 15px 30px -8px rgba(0,0,0,0.2); margin-top:2rem;"><i class="fas fa-calendar"></i>  Schedule a Consultation</a>
+            <a href="#" class="btn-secondary" style="border-color:white; color:white; margin-left:1.5rem;">Contact Us</a>
+        </div>
+    </div>
+
+    <!-- footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h2>Babhekile<span style="color:#f9a826;">.</span></h2>
+                <p>consulting solutions</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-links"><h4>Services</h4><ul><li><a href="#">Organisational Change</a></li><li><a href="#">Workforce Transition</a></li><li><a href="#">Governance</a></li></ul></div>
+            <div class="footer-links"><h4>About</h4><ul><li><a href="#">Our Journey</a></li><li><a href="#">Founder</a></li><li><a href="#">Bridge Training</a></li></ul></div>
+            <div class="footer-links"><h4>Contact</h4><ul><li><a href="#">Book a call</a></li><li><a href="#">LinkedIn</a></li><li><a href="#">hello@babhekile.co.za</a></li></ul></div>
+        </div>
+        <div class="copyright">© 2026 Babhekile Consulting Solutions — all rights reserved.</div>
+    </footer>
+
+    <script>
+        (function(){
+            const menuBtn = document.getElementById('mobileMenuBtn');
+            const navLinks = document.getElementById('navLinks');
+            if (menuBtn && navLinks) {
+                menuBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    navLinks.classList.toggle('mobile-nav-active');
+                });
+                document.addEventListener('click', (e) => {
+                    if (!navLinks.contains(e.target) && !menuBtn.contains(e.target)) {
+                        navLinks.classList.remove('mobile-nav-active');
+                    }
+                });
+            }
+
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e){
+                    const id = this.getAttribute('href');
+                    if (id === '#') return;
+                    const target = document.querySelector(id);
+                    if(target) {
+                        e.preventDefault();
+                        target.scrollIntoView({behavior: 'smooth'});
+                        if (navLinks) navLinks.classList.remove('mobile-nav-active');
+                    }
+                });
+            });
+
+            // simple newsletter alert
+            document.getElementById('newsletterBtn')?.addEventListener('click', ()=>{
+                const inp = document.getElementById('newsletterInput');
+                if (inp && inp.value.includes('@') && inp.value.includes('.')) {
+                    alert('thanks! you’re subscribed.');
+                    inp.value = '';
+                } else { alert('valid email needed'); }
+            });
+        })();
+    </script>
+</body>
+</html>
